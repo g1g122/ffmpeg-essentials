@@ -1,0 +1,147 @@
+name: Build and test one target
+on:
+  workflow_call:
+    inputs:
+      target:
+        required: true
+        type: string
+      compiler:
+        required: true
+        type: string
+      runner:
+        required: true
+        type: string
+      version:
+        required: true
+        type: string
+      checksum:
+        required: true
+        type: string
+      source_id:
+        required: true
+        type: string
+      runtimes_id:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+env:
+  TARGET: ${{ inputs.target }}
+  VERSION: ${{ inputs.version }}
+  SOURCE_ID: ${{ inputs.source_id }}
+  RUNTIMES_ID: ${{ inputs.runtimes_id }}
+  PYTHONUTF8: '1'
+
+jobs:
+  compile:
+    name: Compile ${{ inputs.target }}
+    runs-on: ${{ inputs.compiler }}
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: ${{ !startsWith(inputs.target, 'linux-') }}
+        with:
+          python-version: '3.14'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ inputs.source_id }}
+          merge-multiple: true
+          digest-mismatch: error
+      - name: Check source bundle
+        id: source
+        env:
+          SOURCE_SHA: ${{ inputs.checksum }}
+        run: |
+          echo "$SOURCE_SHA  source.tar" | shasum -a 256 -c -
+          tar -xf source.tar
+          if [[ $TARGET == windows-* ]]; then
+            python3 -c 'import json; print("llvm_sha=" + json.load(open("config/profile.json"))["llvm_mingw"]["sha256"])' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: startsWith(inputs.target, 'windows-')
+        with:
+          path: toolchain/llvm-mingw.tar.xz
+          key: llvm-mingw-${{ steps.source.outputs.llvm_sha }}
+      - name: Build static libraries and CLI tools
+        shell: bash
+        run: bash scripts/compile.sh "$TARGET" 2>&1 | tee compile.log
+      - name: Verify shared source availability and include download instructions
+        id: retention
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/artifacts.py native
+          tar -cf native.tar bin reports SOURCE.txt source/release.json source/dependencies.json source/licenses
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: errors-build-${{ inputs.target }}
+          path: |
+            compile.log
+            reports/
+          overwrite: true
+          retention-days: 7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: native-${{ inputs.target }}
+          path: native.tar
+          if-no-files-found: error
+          retention-days: ${{ steps.retention.outputs.days }}
+          overwrite: true
+          compression-level: 1
+
+  test:
+    name: Native test ${{ inputs.target }}
+    needs: compile
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+          architecture: ${{ endsWith(inputs.target, '-arm64') && 'arm64' || 'x64' }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: native-${{ inputs.target }}
+          digest-mismatch: error
+      - name: Restore executable modes
+        run: tar -xf native.tar
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: public-samples
+          path: samples
+          digest-mismatch: error
+      - name: Verify ABI, formats, codecs and actual media processing
+        shell: bash
+        run: python scripts/verify.py --target "$TARGET" --version "$VERSION" --bin bin --out reports --samples samples --hardware
+      - name: Package tested executables
+        shell: bash
+        run: python scripts/package.py binary --target "$TARGET" --bin bin --reports reports --source source --out out
+      - name: Verify shared source availability for tested executables
+        id: retention
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/artifacts.py tested
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: errors-test-${{ inputs.target }}
+          path: reports/
+          retention-days: 7
+          overwrite: true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tested-${{ inputs.target }}
+          path: out/
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: ${{ steps.retention.outputs.days }}
+          overwrite: true

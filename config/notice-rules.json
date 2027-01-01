@@ -1,0 +1,165 @@
+{
+  "ffmpeg": {
+    "scope": "Core libraries, ffmpeg, ffprobe and compatibility code. Excludes player, developer tools and unrelated CPU ports.",
+    "include": "(?:fftools|libav(?:codec|device|filter|format|util)|libsw(?:scale|resample)|compat)/",
+    "exclude": "(?:^|/)(?:ffplay|ffplay_renderer|vulkan_renderer|aarch32|arm|mips|ppc|riscv|loongarch|sparc|alpha|sh4|avr32|bfin|m68k)(?:/|[.])",
+    "required": {
+      "libavcodec/jfdctfst.c": ["Thomas G. Lane", "Independent JPEG Group", "permission", "no warranty", "executable code", "no liability"],
+      "libavcodec/jfdctint_template.c": ["Thomas G. Lane", "Independent JPEG Group", "permission", "no warranty", "executable code", "no liability"],
+      "libavcodec/jrevdct.c": ["Thomas G. Lane", "Independent JPEG Group", "permission", "no warranty", "executable code", "no liability"],
+      "libavutil/x86/x86inc.asm": ["copyright", "permission", "disclaims all warranties"],
+      "libavutil/mathematics.c": ["Boost Software License", "permission", "warranty"],
+      "libavfilter/af_atempo.c": ["Pavel Koshevoy", "MIT"],
+      "libswscale/filters.c": ["Glumpy", "Nicolas P. Rougier", "BSD"],
+      "libavcodec/aom_film_grain_template.c": ["redistribution", "disclaimer"]
+    }
+  },
+  "zlib": {
+    "scope": "Core zlib, excluding contrib and examples.",
+    "include": "[^/]+$"
+  },
+  "ogg": {
+    "scope": "libogg framing and bitwise interface.",
+    "include": "(?:src|include/ogg)/"
+  },
+  "vorbis": {
+    "scope": "Vorbis codec and encoder libraries including the GSM-derived LPC routines.",
+    "include": "(?:lib|include/vorbis)/",
+    "required": {
+      "lib/lpc.c": ["Jutta Degener", "Carsten Bormann", "copyright", "warranty"]
+    }
+  },
+  "opus": {
+    "scope": "Opus CELT, SILK, CPU dispatch and public headers. Excludes programs and optional neural models.",
+    "include": "(?:celt|silk|include|src)/|dnn/(?:arm/arm_dnn_map[.]c|[^/]+[.]h$)",
+    "exclude": "(?:^|/)(?:mini_kfft|opus_compare|opus_demo|opus_custom_demo|opus_repacketizer_demo|dump_modes)[.]",
+    "required": {
+      "celt/kiss_fft.c": ["copyright", "redistribution", "disclaimer"]
+    }
+  },
+  "lame": {
+    "scope": "MP3 encoder only. No frontend, mpglib decoder or NASM.",
+    "include": "(?:libmp3lame|include)/",
+    "exclude": "^libmp3lame/i386/"
+  },
+  "webp": {
+    "scope": "WebP codec, mux, demux, DSP and color conversion. No utilities.",
+    "include": "(?:src|sharpyuv)/"
+  },
+  "vpx": {
+    "scope": "VP8/VP9 libraries and x86inc. No tools, nalloc fuzz harness, libwebm or libyuv.",
+    "include": "(?:vp8|vp9|vpx[^/]*|third_party/x86inc)/",
+    "required": {
+      "third_party/x86inc/x86inc.asm": ["copyright", "permission", "disclaims all warranties"]
+    }
+  },
+  "x264": {
+    "scope": "H.264 library only. CLI, OpenCL and input wrappers disabled.",
+    "include": "(?:common|encoder)/|x264[.]h$",
+    "exclude": "(?:^|/)opencl",
+    "required": {
+      "common/x86/x86inc.asm": ["copyright", "permission", "disclaims all warranties"]
+    }
+  },
+  "x265": {
+    "scope": "HEVC libraries, 8/10-bit. No CLI or optional dynamicHDR10 JSON parser.",
+    "include": "source/(?:(?:common|encoder|compat)/|x265[^/]*[.]h$)",
+    "required": {
+      "source/common/x86/x86inc.asm": ["copyright", "permission", "disclaims all warranties"]
+    }
+  },
+  "aom": {
+    "scope": "AV1 libraries. No apps, libwebm, libyuv, Highway or GoogleTest.",
+    "include": "(?:aom[^/]*|av1|third_party/(?:fastfeat|vector|x86inc))/",
+    "required": {
+      "third_party/x86inc/x86inc.asm": ["copyright", "permission", "disclaims all warranties"]
+    }
+  },
+  "dav1d": {
+    "scope": "AV1 decoder and assembler macros. No tools.",
+    "include": "(?:src|include)/",
+    "required": {
+      "src/ext/x86/x86inc.asm": ["copyright", "permission", "disclaims all warranties"]
+    }
+  },
+  "zimg": {
+    "scope": "Image processing library. No examples or test-only musl code.",
+    "include": "src/zimg/"
+  },
+  "freetype": {
+    "scope": "FreeType with BDF, PCF and fthash, using external zlib. No bundled zlib, optional bzip2 or HarfBuzz bridging.",
+    "include": "(?:src|include)/",
+    "exclude": "^src/(?:autofit/hb-script-list[.]h|tools/|gzip/(?!ftgzip[.])|bzip2/|dlg/|autofit/ft-hb-(?:ft|types|decls))",
+    "required": {
+      "src/bdf/bdflib.c": ["copyright", "Francesco Zappa Nardelli", "permission", "warranty", "Computing Research Labs"],
+      "src/bdf/README": ["2001-2002, 2011", "2000 Computing Research Labs", "permission", "warranty"],
+      "src/pcf/README": ["2000 by Francesco Zappa Nardelli", "permission", "warranty"],
+      "src/bdf/bdfdrivr.c": ["copyright", "Francesco Zappa Nardelli", "permission", "warranty"],
+      "src/pcf/pcfread.c": ["copyright", "Francesco Zappa Nardelli", "permission", "warranty"],
+      "src/pcf/pcfdrivr.c": ["copyright", "Francesco Zappa Nardelli", "permission", "warranty"],
+      "src/pcf/pcfutil.c": ["The Open Group", "permission", "supporting", "warranty"],
+      "include/freetype/internal/fthash.h": ["copyright", "Francesco Zappa Nardelli", "permission", "warranty", "Computing Research Labs"],
+      "src/base/fthash.c": ["copyright", "Francesco Zappa Nardelli", "permission", "warranty", "Computing Research Labs"]
+    }
+  },
+  "fribidi": {
+    "scope": "Bidirectional text library and Unicode data. No CLI or test suite.",
+    "include": "lib/",
+    "strings": {"lib/fribidi.c": ["\"Copyright (C) 2004  Sharif FarsiWeb", "Written by Behdad Esfahbod and Dov Grobgeld.\\n\";"]},
+    "required": {"lib/fribidi.c": ["Sharif FarsiWeb", "2017, 2018, 2019", "NO WARRANTY", "Lesser General Public License"]}
+  },
+  "harfbuzz": {
+    "scope": "Shaping and FreeType integration, generated Unicode and shaping tables. No subset, vector, GPU or raster targets.",
+    "include": "src/",
+    "exclude": "^src/(?:test[-_]|main[.]|hb-(?:subset|vector|raster|gpu|gdi|glib|cairo|graphite2|icu|directwrite|coretext|wasm))",
+    "required": {
+      "src/hb-unicode-emoji-table.hh": ["Unicode"]
+    }
+  },
+  "ass": {
+    "scope": "Subtitle rendering including SIMD code and wyhash. No Fontconfig backend.",
+    "include": "libass/",
+    "exclude": "fontconfig[.]c$",
+    "required": {
+      "libass/aarch64/asm.S": ["redistribution", "disclaimer"],
+      "libass/wyhash.h": ["public domain"],
+      "libass/x86/x86inc.asm": ["copyright", "permission", "disclaims all warranties"]
+    }
+  },
+  "libvpl": {
+    "scope": "Intel oneVPL dispatcher and headers. No vendor media runtime.",
+    "include": "(?:api/vpl|libvpl/src)/"
+  },
+  "nv-codec-headers": {
+    "scope": "FFmpeg hardware headers only. NVIDIA drivers and CUDA toolkit are not distributed.",
+    "include": "include/ffnvcodec/"
+  },
+  "amf-headers": {
+    "scope": "AMF core and relevant component headers only. No AMD runtime or SDK binaries.",
+    "include": "amf/public/include/(?:core/|components/(?:ColorSpace|Component|ComponentCaps|DisplayCapture|FRC|HQScaler|PreAnalysis|VQEnhancer|VideoConverter|VideoDecoderUVD|VideoEncoderAV1|VideoEncoderHEVC|VideoEncoderVCE)[.]h$)"
+  },
+  "libdrm": {
+    "scope": "Core DRM library only. No vendor-specific libraries.",
+    "include": "(?:xf86atomic[.]h|xf86drm[^/]*|libdrm_macros[.]h|util_math[.]h|include/drm/(?:drm|drm_mode|drm_fourcc)[.]h)$"
+  },
+  "libva": {
+    "scope": "VA-API core and DRM backend only. No display server backends or VA drivers.",
+    "include": "va/(?:drm/|[^/]+$)",
+    "required": {"va/va_version.h.in": ["Splitted-Desktop", "permission", "warranty"]},
+    "exclude": "(?:win32|_x11|_glx|_wayland|_egl|_android|_tpi)"
+  },
+  "mingw-w64": {
+    "scope": "Windows CRT, winpthreads and public headers. Conservative runtime scope without a final link map. No code generators.",
+    "include": "mingw-w64-(?:crt/|headers/(?:crt/|include/)|libraries/winpthreads/(?:src|include)/[^/]+$)",
+    "exclude": "^mingw-w64-crt/(?:profile|test|lib32|libarm32)/",
+    "required": {
+      "mingw-w64-crt/stdio/strtok_r.c": ["Softweyr", "University of California", "disclaimer"],
+      "mingw-w64-libraries/winpthreads/src/mutex.c": ["Intel", "permission", "warranty"]
+    }
+  },
+  "llvm": {
+    "scope": "LLVM-MinGW libc++, libc++abi, unwind and builtins including inline header code. No compiler, debugger, sanitizers or tests.",
+    "include": "(?:libcxx(?:abi)?|libunwind)/(?:include|src)/|compiler-rt/(?:lib/builtins|include)/",
+    "exclude": "(?:^|/)(?:experimental|sanitizer|profile|fuzzer|mips|arm|riscv|ppc|avr|hexagon|sparc|ve|loongarch)/"
+  }
+}

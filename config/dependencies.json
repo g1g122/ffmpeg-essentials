@@ -1,0 +1,333 @@
+[
+  {
+    "name": "zlib",
+    "version": "1.4",
+    "file": "zlib-1.4.tar.gz",
+    "license": "Zlib",
+    "url": "https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz",
+    "mirrors": [
+      "https://zlib.net/fossils/zlib-1.4.tar.gz"
+    ],
+    "sha256": "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "ogg",
+    "version": "1.3.6",
+    "file": "ogg-1.3.6.tar.xz",
+    "license": "BSD-3-Clause",
+    "url": "https://downloads.xiph.org/releases/ogg/libogg-1.3.6.tar.xz",
+    "sha256": "5c8253428e181840cd20d41f3ca16557a9cc04bad4a3d04cce84808677fa1061",
+    "notices": [
+      "COPYING",
+      "AUTHORS"
+    ]
+  },
+  {
+    "name": "vorbis",
+    "version": "1.3.7",
+    "file": "vorbis-1.3.7.tar.xz",
+    "license": "BSD-3-Clause",
+    "url": "https://downloads.xiph.org/releases/vorbis/libvorbis-1.3.7.tar.xz",
+    "sha256": "b33cc4934322bcbf6efcbacf49e3ca01aadbea4114ec9589d1b1e9d20f72954b",
+    "notices": [
+      "COPYING",
+      "AUTHORS"
+    ]
+  },
+  {
+    "name": "opus",
+    "version": "1.6.1",
+    "file": "opus-1.6.1.tar.gz",
+    "license": "BSD-3-Clause",
+    "url": "https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz",
+    "sha256": "6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1",
+    "notices": [
+      "AUTHORS",
+      "COPYING"
+    ]
+  },
+  {
+    "name": "lame",
+    "version": "3.100",
+    "file": "lame-3.100.tar.gz",
+    "license": "LGPL-2.0-or-later",
+    "url": "https://deb.debian.org/debian/pool/main/l/lame/lame_3.100.orig.tar.gz",
+    "sha256": "ddfe36cab873794038ae2c1210557ad34857a4b6bdc515785d1da9e175b1da1e",
+    "notices": [
+      "COPYING",
+      "LICENSE",
+      "doc/html/contributors.html"
+    ]
+  },
+  {
+    "name": "webp",
+    "version": "1.6.0",
+    "file": "webp-1.6.0.tar.gz",
+    "license": "BSD-3-Clause",
+    "url": "https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-1.6.0.tar.gz",
+    "sha256": "e4ab7009bf0629fd11982d4c2aa83964cf244cffba7347ecd39019a9e38c4564",
+    "notices": [
+      "PATENTS",
+      "COPYING",
+      "AUTHORS"
+    ]
+  },
+  {
+    "name": "vpx",
+    "version": "1.17.0",
+    "file": "vpx-1.17.0.tar.gz",
+    "license": "BSD-3-Clause",
+    "url": "https://codeload.github.com/webmproject/libvpx/tar.gz/refs/tags/v1.17.0",
+    "sha256": "1020f184046187baa2985dbde38e0691f49c44088bca7a1842b0236c6081dc0a",
+    "notices": [
+      "AUTHORS",
+      "LICENSE",
+      "PATENTS",
+      "third_party/x86inc/LICENSE"
+    ]
+  },
+  {
+    "name": "x264",
+    "version": "b35605ace3ddf7c1a5d67a2eb553f034aef41d55",
+    "file": "x264-b35605ace3ddf7c1a5d67a2eb553f034aef41d55.tar.gz",
+    "license": "GPL-2.0-or-later",
+    "url": "https://code.videolan.org/videolan/x264/-/archive/b35605ace3ddf7c1a5d67a2eb553f034aef41d55/x264-b35605ace3ddf7c1a5d67a2eb553f034aef41d55.tar.gz",
+    "sha256": "cd71a7515b0e9a012e1ac9b1f8415bebcaf6fc97d4db32286642ac4c0fbe24f9",
+    "notices": [
+      "AUTHORS",
+      "COPYING"
+    ]
+  },
+  {
+    "name": "x265",
+    "version": "4.2",
+    "file": "x265-4.2.tar.gz",
+    "license": "GPL-2.0-or-later",
+    "url": "https://download.videolan.org/pub/videolan/x265/x265_4.2.tar.gz",
+    "sha256": "40b1ea0453e0309f0eba934e0ddf533f8f6295966679e8894e8f1c1c8d5e1210",
+    "notices": [
+      "COPYING"
+    ]
+  },
+  {
+    "name": "aom",
+    "version": "3.15.3",
+    "file": "aom-3.15.3.tar.gz",
+    "license": "BSD-2-Clause",
+    "url": "https://storage.googleapis.com/aom-releases/libaom-3.15.3.tar.gz",
+    "sha256": "12c01dc731ed7b5a999e28120b45bf58a002ba3435a4ba2cfbc1e084a27c9c04",
+    "notices": [
+      "AUTHORS",
+      "LICENSE",
+      "PATENTS",
+      "third_party/fastfeat/LICENSE",
+      "third_party/vector/LICENSE",
+      "third_party/x86inc/LICENSE"
+    ]
+  },
+  {
+    "name": "dav1d",
+    "version": "1.6.0",
+    "file": "dav1d-1.6.0.tar.gz",
+    "license": "BSD-2-Clause",
+    "url": "https://codeload.github.com/videolan/dav1d/tar.gz/refs/tags/1.6.0",
+    "sha256": "e3793e721f13318e5793f6c6d38dd4584a53870b24a39af76f1ad2cb2c6d294a",
+    "notices": [
+      "COPYING",
+      "doc/PATENTS"
+    ]
+  },
+  {
+    "name": "zimg",
+    "version": "3.0.6",
+    "file": "zimg-3.0.6.tar.gz",
+    "license": "WTFPL",
+    "url": "https://codeload.github.com/sekrit-twc/zimg/tar.gz/refs/tags/release-3.0.6",
+    "sha256": "be89390f13a5c9b2388ce0f44a5e89364a20c1c57ce46d382b1fcc3967057577",
+    "notices": [
+      "COPYING"
+    ]
+  },
+  {
+    "name": "freetype",
+    "version": "2.15.0",
+    "file": "freetype-2.15.0.tar.xz",
+    "license": "FTL",
+    "url": "https://download-mirror.savannah.gnu.org/releases/freetype/freetype-2.15.0.tar.xz",
+    "sha256": "93cd47eb719c325107f2d3cf087d06299e944c3b48a40b55537302304dea1dd5",
+    "notices": [
+      "LICENSE.TXT",
+      "docs/FTL.TXT",
+      "docs/GPLv2.TXT",
+      "src/bdf/README",
+      "src/pcf/README"
+    ]
+  },
+  {
+    "name": "fribidi",
+    "version": "1.0.18",
+    "file": "fribidi-1.0.18.tar.xz",
+    "license": "LGPL-2.1-or-later",
+    "url": "https://github.com/fribidi/fribidi/releases/download/v1.0.18/fribidi-1.0.18.tar.xz",
+    "sha256": "1de5e8073d035388b71d0b2d452b1da1f8caeea8a7702997b401fe1b6250727f",
+    "notices": [
+      "AUTHORS",
+      "COPYING",
+      "gen.tab/unidata/ReadMe.txt"
+    ]
+  },
+  {
+    "name": "harfbuzz",
+    "version": "15.2.0",
+    "file": "harfbuzz-15.2.0.tar.xz",
+    "license": "MIT",
+    "url": "https://github.com/harfbuzz/harfbuzz/releases/download/15.2.0/harfbuzz-15.2.0.tar.xz",
+    "sha256": "e2ec49090744383cdbe7df808c1cedaafba06a97be8dc4211fe546ba585f12cb",
+    "notices": [
+      "AUTHORS",
+      "COPYING",
+      "src/ms-use/COPYING"
+    ]
+  },
+  {
+    "name": "ass",
+    "version": "0.17.5",
+    "file": "ass-0.17.5.tar.xz",
+    "license": "ISC",
+    "url": "https://github.com/libass/libass/releases/download/0.17.5/libass-0.17.5.tar.xz",
+    "sha256": "2dca25c0e0c837ddf00b52011b3f82cac1e4ddd3ad018227806b0c2288864acc",
+    "notices": [
+      "COPYING"
+    ]
+  },
+  {
+    "name": "libvpl",
+    "version": "2.18.0",
+    "file": "libvpl-2.18.0.tar.gz",
+    "license": "MIT",
+    "url": "https://codeload.github.com/intel/libvpl/tar.gz/refs/tags/v2.18.0",
+    "sha256": "94c7cec85c81564f5d3c2f0226dfd74c72cdcc35ab881a4b143d27ec6c2028be",
+    "notices": [
+      "LICENSE",
+      "third-party-programs.txt"
+    ],
+    "platform": [
+      "windows-x64",
+      "linux-x64"
+    ]
+  },
+  {
+    "name": "nv-codec-headers",
+    "version": "12.1.14.0",
+    "file": "nv-codec-headers-12.1.14.0.tar.gz",
+    "license": "MIT",
+    "url": "https://codeload.github.com/FFmpeg/nv-codec-headers/tar.gz/refs/tags/n12.1.14.0",
+    "sha256": "2fefaa227d2a3b4170797796425a59d1dd2ed5fd231db9b4244468ba327acd0b",
+    "notices": [
+      "README",
+      "include/ffnvcodec/dynlink_cuda.h",
+      "include/ffnvcodec/dynlink_cuviddec.h",
+      "include/ffnvcodec/dynlink_loader.h",
+      "include/ffnvcodec/dynlink_nvcuvid.h",
+      "include/ffnvcodec/nvEncodeAPI.h"
+    ],
+    "platform": [
+      "windows-x64",
+      "linux"
+    ]
+  },
+  {
+    "name": "amf-headers",
+    "version": "1.5.3",
+    "file": "amf-headers-1.5.3.tar",
+    "license": "MIT",
+    "url": "https://codeload.github.com/GPUOpen-LibrariesAndSDKs/AMF/tar.gz/refs/tags/v1.5.3",
+    "upstream_sha256": "eb7d7d14c239117478f229cf174dc359fa2ba1e0817a7cb16277cc5251709f0f",
+    "sha256": "09570e5deba4e15b15a59dd8471678f82fe01c149d6988a9dd3400ade0449101",
+    "notices": [
+      "LICENSE.txt",
+      "amf/public/include/core/Version.h"
+    ],
+    "platform": "windows-x64"
+  },
+  {
+    "name": "libdrm",
+    "version": "2.4.123",
+    "file": "libdrm-2.4.123.tar.xz",
+    "license": "MIT",
+    "url": "https://dri.freedesktop.org/libdrm/libdrm-2.4.123.tar.xz",
+    "sha256": "a2b98567a149a74b0f50e91e825f9c0315d86e7be9b74394dae8b298caadb79e",
+    "notices": [
+      "xf86drm.c",
+      "xf86drm.h",
+      "xf86drmHash.c",
+      "xf86drmMode.c",
+      "xf86drmRandom.c",
+      "xf86drmSL.c",
+      "libdrm_macros.h",
+      "util_math.h",
+      "include/drm/drm.h",
+      "include/drm/drm_fourcc.h",
+      "include/drm/drm_mode.h"
+    ],
+    "platform": "linux"
+  },
+  {
+    "name": "libva",
+    "version": "2.22.0",
+    "file": "libva-2.22.0.tar.gz",
+    "license": "MIT",
+    "url": "https://codeload.github.com/intel/libva/tar.gz/refs/tags/2.22.0",
+    "sha256": "467c418c2640a178c6baad5be2e00d569842123763b80507721ab87eb7af8735",
+    "notices": [
+      "COPYING",
+      "va/va.c",
+      "va/va_compat.c",
+      "va/va_str.c",
+      "va/va_trace.c",
+      "va/drm/va_drm.c",
+      "va/drm/va_drm_auth.c",
+      "va/drm/va_drm_utils.c"
+    ],
+    "platform": "linux"
+  },
+  {
+    "name": "mingw-w64",
+    "version": "6bbf64ca2c67b4571e8bd46024f6cdfe2f9c4875",
+    "file": "mingw-w64-6bbf64ca2c67b4571e8bd46024f6cdfe2f9c4875.tar.gz",
+    "license": "ZPL-2.1",
+    "url": "https://codeload.github.com/mingw-w64/mingw-w64/tar.gz/6bbf64ca2c67b4571e8bd46024f6cdfe2f9c4875",
+    "sha256": "923b77197fc91a1e16eac5130d64fb205af626bc55e469b0038cfca4b7662e04",
+    "notices": [
+      "AUTHORS",
+      "COPYING",
+      "COPYING.MinGW-w64-runtime/COPYING.MinGW-w64-runtime.txt",
+      "COPYING.MinGW-w64/COPYING.MinGW-w64.txt",
+      "mingw-w64-libraries/winpthreads/COPYING",
+      "DISCLAIMER",
+      "DISCLAIMER.PD"
+    ],
+    "platform": "windows"
+  },
+  {
+    "name": "llvm",
+    "version": "23.1.8",
+    "file": "llvm-project-23.1.8.src.tar.xz",
+    "license": "Apache-2.0 WITH LLVM-exception",
+    "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/llvm-project-23.1.8.src.tar.xz",
+    "sha256": "3c29e3e3f31b01df916fabbbf3590bb1901e6e88f96daa1891f9722a33916433",
+    "notices": [
+      "libcxx/LICENSE.TXT",
+      "libcxxabi/LICENSE.TXT",
+      "libunwind/LICENSE.TXT",
+      "compiler-rt/LICENSE.TXT",
+      "compiler-rt/CREDITS.TXT",
+      "libcxx/CREDITS.TXT",
+      "libcxxabi/CREDITS.TXT"
+    ],
+    "platform": "windows"
+  }
+]

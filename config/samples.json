@@ -1,0 +1,293 @@
+{
+  "sources": {
+    "skimage": {
+      "credit": "SpaceX, DSCOVR launch (scikit-image rocket)",
+      "license": "Public domain",
+      "origin": "https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.rocket"
+    },
+    "webp-gallery": {
+      "credit": "Jon Sullivan, Yellow Rose 3 (Google WebP lossless and alpha gallery)",
+      "license": "Public domain",
+      "origin": "https://developers.google.com/speed/webp/gallery2"
+    },
+    "heic.fyi": {
+      "credit": "heic.fyi, test charts, 2026-10-11",
+      "license": "CC0-1.0",
+      "origin": "https://heic.fyi/heic-sample-files",
+      "catalog": "https://heic.fyi/samples/manifest.json"
+    },
+    "loremfile": {
+      "credit": "loremfile.dev, video charts and test tones, catalog 1.18.0",
+      "license": "CC0-1.0",
+      "origin": "https://loremfile.dev/",
+      "catalog": "https://loremfile.dev/{format}/index.json"
+    }
+  },
+  "samples": [
+    {
+      "file": "rocket.jpg",
+      "source": "skimage",
+      "check": "public.images",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/rocket.jpg",
+      "bytes": 112525,
+      "sha256": "c2dd0de7c538df8d111e479619b129464d0269d0ae5fd18ca91d33a7fdfea95c",
+      "video": "mjpeg",
+      "display": "640x427",
+      "frames": [1],
+      "pixels": ["e9bf59ecc4586ddf19e410d0938dcbfbc233040d6faa87f4ea988904f28ad46c"]
+    },
+    {
+      "file": "rose.webp",
+      "source": "webp-gallery",
+      "check": "public.images",
+      "url": "https://www.gstatic.com/webp/gallery3/1_webp_ll.webp",
+      "bytes": 81836,
+      "sha256": "49a902b9c35bd2031bf26234c59ff369dd3ae18a3b58247285104a23346ba2d4",
+      "video": "webp",
+      "display": "400x301",
+      "frames": [1],
+      "pixels": ["dc6ab623a5255722650c978ca7434f1dcb0bdec2ddaca5c492f1ab7738c42904"]
+    },
+    {
+      "file": "rose.png",
+      "source": "webp-gallery",
+      "check": "public.images",
+      "url": "https://www.gstatic.com/webp/gallery3/1.png",
+      "bytes": 113340,
+      "sha256": "776130f3e1d2810c45e3bccc1c11fa6fbe14155e0c298dc61b0bea16cbbc1ad2",
+      "video": "png",
+      "display": "400x301",
+      "frames": [1],
+      "pixels": ["ef00c8d5ef1b160f017474b31745a292e6dbe3a839dcf6246301f4dfb4cf249e"]
+    },
+    {
+      "file": "av1-image.avif",
+      "source": "heic.fyi",
+      "check": "public.images",
+      "url": "https://heic.fyi/samples/av1-image.avif",
+      "bytes": 51318,
+      "sha256": "486bea7cb76e7138fdfb38817b3c5c40b0b449b20dc6cdefd3a142917e365cd9",
+      "video": "av1",
+      "display": "1600x1200",
+      "frames": [1],
+      "pixels": ["4774ab54965c316380ac753a6437bedbdb4aca4d402aca456f76904464b38a74"]
+    },
+    {
+      "file": "generic-mif1-brand.heif",
+      "source": "heic.fyi",
+      "check": "public.images",
+      "url": "https://heic.fyi/samples/generic-mif1-brand.heif",
+      "bytes": 183754,
+      "sha256": "1c3cb942025bce0d3d45c7d98ecb94846c9da760700d5c025d3e80852027dede",
+      "video": "hevc",
+      "display": "1600x1200",
+      "frames": [1],
+      "pixels": ["fcd9e4f686ba5dacd6f7c9410588956e6ccddedfed39f94cff06090e1014f598"]
+    },
+    {
+      "file": "grid-12mp-512px-tiles.heic",
+      "source": "heic.fyi",
+      "check": "public.grid",
+      "url": "https://heic.fyi/samples/grid-12mp-512px-tiles.heic",
+      "bytes": 802404,
+      "sha256": "ed14b6e639fc61ce19b933163579ea23f226aa2f0a78cb757753628bcee0e55e",
+      "video": "hevc",
+      "display": "4032x3024",
+      "frames": [1],
+      "pixels": ["d2f278e32fcfc502db068f957906b800ef2ddf0a04f180e2b5a8bab3ab593af6"],
+      "tiles": [8, 6],
+      "tile_size": 512
+    },
+    {
+      "file": "orientation-2.heic",
+      "source": "heic.fyi",
+      "check": "public.orient",
+      "url": "https://heic.fyi/samples/orientation-2.heic",
+      "bytes": 60381,
+      "sha256": "3a316089f67cb43b6f92667b964c3ebff2542c72db1f1d0328f400fa5db48111",
+      "video": "hevc",
+      "display": "1200x800",
+      "frames": [1],
+      "pixels": ["7e71ef0af9103f05806ccaff432e15160fb490f9953a5869f5249f88191c9db2"],
+      "matrix": [-1, 0, 0, 1],
+      "coded": "1200x800"
+    },
+    {
+      "file": "orientation-6.heic",
+      "source": "heic.fyi",
+      "check": "public.orient",
+      "url": "https://heic.fyi/samples/orientation-6.heic",
+      "bytes": 64356,
+      "sha256": "80b615ae433d7ec53e9aaaeee081ecd11c0d9931350da13d6ce4e2b363d12c12",
+      "video": "hevc",
+      "display": "1200x800",
+      "frames": [1],
+      "pixels": ["fb83d0b2b3b9c75f73f8011fb79481d0b1f6cf1bfcfe5ca9f168c723b538c631"],
+      "matrix": [0, 1, -1, 0],
+      "coded": "800x1200"
+    },
+    {
+      "file": "multi-image-burst.heic",
+      "source": "heic.fyi",
+      "check": "public.burst",
+      "url": "https://heic.fyi/samples/multi-image-burst.heic",
+      "bytes": 173838,
+      "sha256": "a3f76e9b8552b1deca83b7196bfa637e2742894b7ff2a17deddcef24f010d813",
+      "video": "hevc",
+      "display": "1280x960",
+      "frames": [1, 1, 1, 1],
+      "pixels": [
+        "037b5df356ef11543d4120c492fd9dbec85b9faeec6267ad6ba1eceb70ebdfe8",
+        "32cee6d9d6de6c8517fca7c6fccc68effc893afb5491de1acd568097b68e7352",
+        "6c0cffd6109d1928e61afd908c51747fee28bf5bc91c8cd3896b2c28ad145315",
+        "ed5e03aad5b8036d0ef4c28f979a7857672007263153bd7714eacd5fd44825d2"
+      ],
+      "primary": 2
+    },
+    {
+      "file": "exif-gps-date.heic",
+      "source": "heic.fyi",
+      "check": "public.meta",
+      "url": "https://heic.fyi/samples/exif-gps-date.heic",
+      "bytes": 191464,
+      "sha256": "01fd9fa28d09885d8482d01a5b36d88dc89fde3b7cfeaca50b70f8314d2c63d1",
+      "video": "hevc",
+      "display": "1600x1200",
+      "frames": [1],
+      "pixels": ["46069eed34476f842113d2fe6de3a4c4f3e02109fbfda685b87981df9971eb47"],
+      "date": "2026:01:01 12:00:00",
+      "gps": [51.4778, -0.0015, 46]
+    },
+    {
+      "file": "hdr-pq-10bit-bt2020.heic",
+      "source": "heic.fyi",
+      "check": "public.pq",
+      "url": "https://heic.fyi/samples/hdr-pq-10bit-bt2020.heic",
+      "bytes": 76897,
+      "sha256": "eb3a889d4833996f087951b4f680546ea51e8af71dedf2f078a71224408e6154",
+      "video": "hevc",
+      "display": "1600x1200",
+      "frames": [1],
+      "pixels": ["6bd387ed80ec6bad6f283e0463f81bc5fb469915cbfe228206bc1161635f45b7"],
+      "pix_fmt": "yuv420p10le",
+      "primaries": "bt2020",
+      "transfer": "smpte2084",
+      "space": "bt2020nc",
+      "max_cll": 1000,
+      "max_fall": 136
+    },
+    {
+      "file": "image-sequence.heics",
+      "source": "heic.fyi",
+      "check": "public.sequence",
+      "url": "https://heic.fyi/samples/image-sequence.heics",
+      "bytes": 70512,
+      "sha256": "2473a42f107257b59afd961e7281f5ea65004219691aaf922d414f168a99a53a",
+      "video": "hevc",
+      "display": "640x480",
+      "frames": [1, 24],
+      "pixels": [
+        "5852df84ef68ca567f8c805ceb7b28eafa58539440a48b1da3a83567efd2f97e",
+        "4ae1735ead49c25aeebc3bf3ec73ea39ae45f692cd555f8ccc8d9da46092837c"
+      ],
+      "fps": 12
+    },
+    {
+      "file": "jpeg-with-heic-extension.heic",
+      "source": "heic.fyi",
+      "check": "public.invalid",
+      "url": "https://heic.fyi/samples/jpeg-with-heic-extension.heic",
+      "bytes": 238147,
+      "sha256": "cf9375ad0c0724d26f2aa3b0b8bf50856f344d20fb8db65efb0819967f304229",
+      "video": "mjpeg",
+      "display": "1600x1200",
+      "frames": [1],
+      "pixels": ["a3174f73c6d7dad8a577000ce8c573d1a8a41b2d147047b82f403b8bceaf0f37"]
+    },
+    {
+      "file": "broken-truncated.heic",
+      "source": "heic.fyi",
+      "check": "public.invalid",
+      "url": "https://heic.fyi/samples/broken-truncated.heic",
+      "bytes": 109836,
+      "sha256": "7c95d6452f3dadf6da09a5dce3e05f81d26b6043fee00026fbd67a5158d555e0",
+      "reject": "truncated packet"
+    },
+    {
+      "file": "60fps-720p-5s.mp4",
+      "source": "loremfile",
+      "check": "public.video",
+      "url": "https://loremfile.dev/mp4/60fps-720p-5s.mp4",
+      "bytes": 2651704,
+      "sha256": "030667f9b6095d51217eac18c75262431a126f8dcee73d25914daccde1f8b9a0",
+      "video": "h264",
+      "display": "1280x720",
+      "frames": [300],
+      "pixels": ["fc6c949b47774e49c31469c201ddbe16d2d992f0220606ee58942b0d269868a9"],
+      "audio": "aac",
+      "rate": 48000,
+      "hz": [440],
+      "seconds": 5,
+      "fps": 60
+    },
+    {
+      "file": "720p-5s-vp9.webm",
+      "source": "loremfile",
+      "check": "public.video",
+      "url": "https://loremfile.dev/webm/720p-5s-vp9.webm",
+      "bytes": 621241,
+      "sha256": "3e080ccefcd8b8d99f09fe06d621f9633209d060b910a0edb95ff79f84ab59da",
+      "video": "vp9",
+      "display": "1280x720",
+      "frames": [150],
+      "pixels": ["57cb8f9e73f996fa526aae7875b5dff0d5b248143f1797bea886d0b4c08db6f2"],
+      "audio": "opus",
+      "rate": 48000,
+      "hz": [440],
+      "seconds": 5,
+      "fps": 30
+    },
+    {
+      "file": "stereo-lr-5s.mp3",
+      "source": "loremfile",
+      "check": "public.audio",
+      "url": "https://loremfile.dev/mp3/stereo-lr-5s.mp3",
+      "bytes": 81044,
+      "sha256": "586c87ba825c1c4c8d6917554094f72236dad2f3444b780fedc4f2539dcb1726",
+      "audio": "mp3",
+      "rate": 48000,
+      "hz": [440, 880],
+      "seconds": 5
+    },
+    {
+      "file": "flac-10s.ogg",
+      "source": "loremfile",
+      "check": "public.audio",
+      "url": "https://loremfile.dev/ogg/flac-10s.ogg",
+      "bytes": 135509,
+      "sha256": "36873bde824f62f7de8a738e41d1c7ae835abff9ccf426b6c1f1a5497b59a9c8",
+      "audio": "flac",
+      "rate": 48000,
+      "hz": [440, 440],
+      "seconds": 10
+    },
+    {
+      "file": "vorbis-cover-art-10s.ogg",
+      "source": "loremfile",
+      "check": "public.audio",
+      "url": "https://loremfile.dev/ogg/vorbis-cover-art-10s.ogg",
+      "bytes": 56188,
+      "sha256": "d3bf97d16ac49b9fa508fb36947f13a6a6bdd18d09880f4a5b870bfdfd22c636",
+      "video": "mjpeg",
+      "display": "640x480",
+      "frames": [1],
+      "pixels": ["68d968b2ed36bb2ec2816f63249be2e1e11e648d81e9489f4a30f28f4e4d85b1"],
+      "audio": "vorbis",
+      "rate": 48000,
+      "hz": [440, 440],
+      "seconds": 10,
+      "title": "Lorem ipsum",
+      "cover": true
+    }
+  ]
+}

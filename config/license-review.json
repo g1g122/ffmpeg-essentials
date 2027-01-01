@@ -1,0 +1,166 @@
+{
+  "build_inputs": "c9da7d19f666c5ae30e7dbdeb221c3be288d4d04c03ff33efa252316fd4b1bf9",
+  "components": {
+    "amf-headers": {
+      "archive": "09570e5deba4e15b15a59dd8471678f82fe01c149d6988a9dd3400ade0449101",
+      "contents": "6cf5ff530ee3e56273fce4aea7e03aaeca0f82372bd4c068ef6e8ad0494f3799",
+      "files": "69265051e1aef18894a1cdbaf327ebac0fbab57588ab5824e85782754ce525cd",
+      "version": "1.5.3"
+    },
+    "aom": {
+      "archive": "12c01dc731ed7b5a999e28120b45bf58a002ba3435a4ba2cfbc1e084a27c9c04",
+      "contents": "57c4e5d8c89a45e5711dd199b71ed9e42785a5b75ee5e987756fe32747e48428",
+      "files": "7d4bb66525e4db22ebb60c092de49c7cf05dd084dcaf8d137aa060dbbfae5cdc",
+      "version": "3.15.3"
+    },
+    "ass": {
+      "archive": "2dca25c0e0c837ddf00b52011b3f82cac1e4ddd3ad018227806b0c2288864acc",
+      "contents": "bd7d792270000937711dd01f8fb0161682c85725a585fccb71581396033cd442",
+      "files": "aae573ec9f1fce93419a69175e65ae17ec23dd5058bd2a3558e833ade4d708b6",
+      "version": "0.17.5"
+    },
+    "dav1d": {
+      "archive": "e3793e721f13318e5793f6c6d38dd4584a53870b24a39af76f1ad2cb2c6d294a",
+      "contents": "2d81c92c3d72344e0540f8947e8d73f15e830869ad2a9ef1ccf94286826daf12",
+      "files": "7ecfc7ef77bd33d32defc6ea699fb852da65398fa45d93f5076f078bf226608f",
+      "version": "1.6.0"
+    },
+    "ffmpeg": {
+      "archive": "1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433",
+      "contents": "7966a76f56e56bf83ef58d2c19f904d8f0c0c74d269f02a9d956cf7040b7e559",
+      "files": "ec4fc02acf7a742a6bfc4fad923a3f3ff0e8045778630a89b7ab9d921035f518",
+      "version": "9.1"
+    },
+    "freetype": {
+      "archive": "93cd47eb719c325107f2d3cf087d06299e944c3b48a40b55537302304dea1dd5",
+      "contents": "91bad7f52cc3141416ed51e37c1a4eccf1ed5e8bdbe07c1b19103d1c433e5292",
+      "files": "7abdf01aea331b318dfad184b708fa95dc695754ae20ec8e9b8b8bd16ff72efc",
+      "version": "2.15.0"
+    },
+    "fribidi": {
+      "archive": "1de5e8073d035388b71d0b2d452b1da1f8caeea8a7702997b401fe1b6250727f",
+      "contents": "31c8fd59bb011952971a79defbca1f753af797d9477c2b46d7a49a7bccfe3484",
+      "files": "ed4125a5ec59ddd1bcc4696e62cf72357b3406bbf0b56c17a0da3da7e6ad44c0",
+      "version": "1.0.18"
+    },
+    "harfbuzz": {
+      "archive": "e2ec49090744383cdbe7df808c1cedaafba06a97be8dc4211fe546ba585f12cb",
+      "contents": "e4ae2cde8ea335ffb81bc02d08ce52b131569f596ea0da3d45b6b1fb71b7ac63",
+      "files": "c1cb72d5af9b6d35e29c5148d215833d20282674e8e2a1d16f57dda41268f1ae",
+      "version": "15.2.0"
+    },
+    "lame": {
+      "archive": "ddfe36cab873794038ae2c1210557ad34857a4b6bdc515785d1da9e175b1da1e",
+      "contents": "f8fa0f4becd880e4f7bb2a60f166ac40803f1ffa1d1cd1016991ca6f897dd9b9",
+      "files": "572f47816e81fb4de81d4d4108c8ebcf83d6df774c8886ff14414ce708399f8f",
+      "version": "3.100"
+    },
+    "libdrm": {
+      "archive": "a2b98567a149a74b0f50e91e825f9c0315d86e7be9b74394dae8b298caadb79e",
+      "contents": "e87ce11aedb860b3f2e97f843dffb6a8ebefd87f7b07383f38487dcfe34b6a27",
+      "files": "63d742495e4ab6f0855b4896840b17bf658934c0748f7cd34b2d1e87a6b59fb5",
+      "version": "2.4.123"
+    },
+    "libva": {
+      "archive": "467c418c2640a178c6baad5be2e00d569842123763b80507721ab87eb7af8735",
+      "contents": "b2637ea33d180dd9504d5e7dcdc0954ae6547efd24fae90a90b98a8223ae8b0c",
+      "files": "4a236f7b01d42b9dbd6a4e113c2baed1ae7703b4a95c52efab9704dab40c7f70",
+      "version": "2.22.0"
+    },
+    "libvpl": {
+      "archive": "94c7cec85c81564f5d3c2f0226dfd74c72cdcc35ab881a4b143d27ec6c2028be",
+      "contents": "c87ab7de5b7fac881ce4316162705030207a59534119666d1ae2927ee131e4a0",
+      "files": "6eeba2367784a51e08d3288332b5fc3fc1543943395a308824918f06581bf94d",
+      "version": "2.18.0"
+    },
+    "llvm": {
+      "archive": "3c29e3e3f31b01df916fabbbf3590bb1901e6e88f96daa1891f9722a33916433",
+      "contents": "c49ac63eac39d6ea39adfb32e42d782c090753e2ad62260cfb30bece50020375",
+      "files": "9c08b6d2f70a13de9bc6399ecd322a071ece3cb78499547c8389e9c4421baf54",
+      "version": "23.1.8"
+    },
+    "mingw-w64": {
+      "archive": "923b77197fc91a1e16eac5130d64fb205af626bc55e469b0038cfca4b7662e04",
+      "contents": "36f4b56a925d1ce2800777a58bfb7772983df6bc9bef31bd501c83e3c4a4cd90",
+      "files": "63623c781ac8775732096b2769182cfa8df1d9a5a6e20cdddea98434cc84366c",
+      "version": "6bbf64ca2c67b4571e8bd46024f6cdfe2f9c4875"
+    },
+    "nv-codec-headers": {
+      "archive": "2fefaa227d2a3b4170797796425a59d1dd2ed5fd231db9b4244468ba327acd0b",
+      "contents": "d0e6e8d657af9592b02302fac5dd54176d962df6e2ae053991f21539dd4120ba",
+      "files": "eeb4506be4451a1de82a3ca90a68f17f179d18dae6e2ee20af51970d529aea10",
+      "version": "12.1.14.0"
+    },
+    "ogg": {
+      "archive": "5c8253428e181840cd20d41f3ca16557a9cc04bad4a3d04cce84808677fa1061",
+      "contents": "cb428b1d2ada1dea1af300eba3a8c876cd78f50c724988a3c8019afc3b0a7820",
+      "files": "45660d1b07623aebc800b0fcb9c993ba20a6e55955b73644daa335a406c45d1a",
+      "version": "1.3.6"
+    },
+    "opus": {
+      "archive": "6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1",
+      "contents": "3b54304d1bdd6010da7cdda9b4630fd894a74a114a22d7c1b0b9e93c0ae6ad42",
+      "files": "384626322ee19fef26486c461ae37e14e01fd8d7fe67fba513d5f3dfcbc82eda",
+      "version": "1.6.1"
+    },
+    "vorbis": {
+      "archive": "b33cc4934322bcbf6efcbacf49e3ca01aadbea4114ec9589d1b1e9d20f72954b",
+      "contents": "65f9f5045790e483b9ffd7cb142400e79339c36f024a56e9d4927f0c990a332c",
+      "files": "0149d0aec0d48aae0128c996b64378ed6366ba07044f9b5a59b25a34415d82a7",
+      "version": "1.3.7"
+    },
+    "vpx": {
+      "archive": "1020f184046187baa2985dbde38e0691f49c44088bca7a1842b0236c6081dc0a",
+      "contents": "079ee585f4690076b0818c56b0d588f8f78d9507450cd38f0102c82b613d36ce",
+      "files": "58f6b63e244f0bea515d121bedfe57432a60d784e8a0d72d3d4798d329714f65",
+      "version": "1.17.0"
+    },
+    "webp": {
+      "archive": "e4ab7009bf0629fd11982d4c2aa83964cf244cffba7347ecd39019a9e38c4564",
+      "contents": "6548a6d4d766d29c2a1345b5a9c5a31852757bf8a13f682a5d83b0d1478048d0",
+      "files": "a243a55ec342ccf711d8936e90569509d00131c14211792c019ed0c607277652",
+      "version": "1.6.0"
+    },
+    "x264": {
+      "archive": "cd71a7515b0e9a012e1ac9b1f8415bebcaf6fc97d4db32286642ac4c0fbe24f9",
+      "contents": "6fed6b261792ffdfdbb976e584476d815bac4f8fe2517bf1860ac6a368110017",
+      "files": "6451f3954b3d199bfc5b190ef8d1d30b3a45bcaad1b8876f5a1cc76feb90887f",
+      "version": "b35605ace3ddf7c1a5d67a2eb553f034aef41d55"
+    },
+    "x265": {
+      "archive": "40b1ea0453e0309f0eba934e0ddf533f8f6295966679e8894e8f1c1c8d5e1210",
+      "contents": "1790f7e5403fbc1c917499abdb519990b64a9228138c07cebb889b8300dc0652",
+      "files": "8e43acedcc3ab9292208be0516f7df32cc9e5665882a2aeeca64bde049bf8241",
+      "version": "4.2"
+    },
+    "zimg": {
+      "archive": "be89390f13a5c9b2388ce0f44a5e89364a20c1c57ce46d382b1fcc3967057577",
+      "contents": "3259e4e8ea4a0713c46f3c747da15626900967895811f1cbee4e51e6cf088b32",
+      "files": "193745179cf0267e4ff812c637515fbac29e12705d59cb37f0ec45155fee0028",
+      "version": "3.0.6"
+    },
+    "zlib": {
+      "archive": "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584",
+      "contents": "a69bcb2770325f4d5df1614438a19ab09c242b70e00ad7599169aca6f63ebed6",
+      "files": "51a6804770981a8809fc2c76cc8fd90354003f651048793dafc149940557127c",
+      "version": "1.4"
+    }
+  },
+  "fixed": {
+    "NOTICE.md": "08889d137c99bcad342a0be37b90e091e0e50703670aed0b18ddccadcbde1dad",
+    "ffmpeg/ATTRIBUTIONS.txt": "86c10e89d84141be38c7093072ba5c8b58cdbb9ef41f0dbdde7ec22b755f9cca",
+    "ffmpeg/ijg/3/README": "4a8edf7e28973d523bd6171d5ec7afeb30a14a161403ea999b62855ebd224412",
+    "ffmpeg/ijg/6a/README": "fc0a9acfdabcddad7e5a9b156da2df8f0dd0295658332faa047d63b5c771f36e",
+    "gcc/COPYING.RUNTIME": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74",
+    "project/LICENSE": "64593f54060ef060a7d797b3a9071451f4daa600449abd420b19aef4aa40726d",
+    "unicode/LICENSE.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+  },
+  "tools": {
+    "aarch64-w64-mingw32-clang": "clang version 23.1.8 (https://github.com/llvm/llvm-project.git 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)",
+    "aarch64-w64-mingw32-clang++": "clang version 23.1.8 (https://github.com/llvm/llvm-project.git 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)",
+    "g++-12": "g++-12 (Ubuntu 12.3.0-1ubuntu1~22.04.5) 12.3.0",
+    "gcc-12": "gcc-12 (Ubuntu 12.3.0-1ubuntu1~22.04.5) 12.3.0",
+    "x86_64-w64-mingw32-clang": "clang version 23.1.8 (https://github.com/llvm/llvm-project.git 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)",
+    "x86_64-w64-mingw32-clang++": "clang version 23.1.8 (https://github.com/llvm/llvm-project.git 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)"
+  }
+}

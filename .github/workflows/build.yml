@@ -1,0 +1,206 @@
+name: Build Essentials
+on:
+  schedule:
+    - cron: '27 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: '正式版本号，如 9.1。留空自动检查，指定版本会强制构建'
+        type: string
+      target:
+        description: '单平台生成测试预览，选择 all 生成完整发行候选'
+        type: choice
+        default: all
+        options: [all, windows-x64, windows-arm64, macos-x64, macos-arm64, linux-x64, linux-arm64]
+      rebuild:
+        description: '即使最新版本已构建也重新构建'
+        type: boolean
+        default: false
+      notes:
+        description: '可选的主要变化说明，将显示在发行页'
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: essentials-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      build: ${{ steps.plan.outputs.build }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+      version: ${{ steps.plan.outputs.version }}
+      tag: ${{ steps.plan.outputs.tag }}
+      checksum: ${{ steps.source.outputs.checksum }}
+      source_id: ${{ steps.bundle.outputs.artifact-id }}
+      runtimes_id: ${{ steps.runtimes.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Detect upstream and resolve release
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          REBUILD: ${{ inputs.rebuild }}
+          TARGET: ${{ inputs.target || 'all' }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          args=()
+          if [[ $REBUILD == true ]]; then args+=(--rebuild); fi
+          python scripts/plan.py --version="$VERSION" --target="$TARGET" --notes="$NOTES" "${args[@]}"
+      - name: Verify build project
+        if: steps.plan.outputs.build == 'true'
+        run: python -m unittest discover -s tests -v
+      - name: Reuse verified AMF header archive
+        if: steps.plan.outputs.build == 'true' && contains(steps.plan.outputs.matrix, 'windows-x64')
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .work/amf
+          key: amf-headers-${{ hashFiles('config/dependencies.json') }}
+      - name: Authenticate FFmpeg, verify dependencies and collect licenses
+        if: steps.plan.outputs.build == 'true'
+        id: source
+        run: |
+          python scripts/sources.py prepare --plan plan.json --out source --amf-cache .work/amf
+          # Keep runtime sources available without sending them to every compiler.
+          find source/archives -type f \( -name 'llvm-project-*' -o -name 'mingw-w64-*' \) -print0 | tar -cf runtimes.tar --null -T -
+          tar --exclude='source/archives/llvm-project-*' --exclude='source/archives/mingw-w64-*' -cf source.tar source
+          echo "checksum=$(sha256sum source.tar | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      # Preserve older source sets if prepare is re-run in the same workflow run.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: bundle
+        if: steps.plan.outputs.build == 'true'
+        with:
+          name: source-${{ github.run_attempt }}
+          path: source.tar
+          if-no-files-found: error
+          retention-days: 10
+          compression-level: 0
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: runtimes
+        if: steps.plan.outputs.build == 'true'
+        with:
+          name: runtimes-${{ github.run_attempt }}
+          path: runtimes.tar
+          if-no-files-found: error
+          retention-days: 10
+          compression-level: 0
+      - name: Link shared sources before any binaries are uploaded
+        if: steps.plan.outputs.build == 'true'
+        env:
+          SOURCE_URL: ${{ steps.bundle.outputs.artifact-url }}
+          RUNTIMES_URL: ${{ steps.runtimes.outputs.artifact-url }}
+        run: |
+          echo "编译中间包和平台测试包共用 [source-$GITHUB_RUN_ATTEMPT]($SOURCE_URL) 和 [runtimes-$GITHUB_RUN_ATTEMPT]($RUNTIMES_URL)。请按 SOURCE.txt 合并解包。预览包及完整候选包均自带对应源码。" >> "$GITHUB_STEP_SUMMARY"
+
+  samples:
+    needs: prepare
+    if: needs.prepare.outputs.build == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch and verify licensed public samples once
+        run: python3 scripts/samples.py fetch --out samples
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: public-samples
+          path: samples/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+          overwrite: true
+
+  target:
+    needs: [prepare, samples]
+    if: needs.prepare.outputs.build == 'true'
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    uses: ./.github/workflows/target.yml
+    with:
+      target: ${{ matrix.target }}
+      compiler: ${{ matrix.compiler }}
+      runner: ${{ matrix.runner }}
+      version: ${{ needs.prepare.outputs.version }}
+      checksum: ${{ needs.prepare.outputs.checksum }}
+      source_id: ${{ needs.prepare.outputs.source_id }}
+      runtimes_id: ${{ needs.prepare.outputs.runtimes_id }}
+
+  review:
+    needs: [prepare, target]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.prepare.outputs.source_id }},${{ needs.prepare.outputs.runtimes_id }}
+          merge-multiple: true
+          digest-mismatch: error
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: 'tested-*'
+          merge-multiple: true
+          path: inputs
+          digest-mismatch: error
+      - name: Audit and assemble
+        env:
+          SOURCE_SHA: ${{ needs.prepare.outputs.checksum }}
+        run: |
+          echo "$SOURCE_SHA  source.tar" | sha256sum --check -
+          tar -xf source.tar
+          tar -xf runtimes.tar
+          python scripts/package.py assemble --source source --inputs inputs --out dist --summary "$GITHUB_STEP_SUMMARY"
+          echo "Build run ID  $GITHUB_RUN_ID" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ (inputs.target == 'all' || !inputs.target) && 'candidate' || 'preview' }}-${{ needs.prepare.outputs.tag }}
+          path: dist/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 21
+          overwrite: true
+
+  failure:
+    needs: [prepare, samples, target, review]
+    # A cancelled matrix job can leave the review skipped even when other jobs failed.
+    if: >-
+      always() && (needs.prepare.result != 'success' ||
+      (needs.prepare.outputs.build == 'true' && needs.review.result != 'success'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Summarize failed or cancelled platforms and stages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "::error::Build incomplete. No release will be created."
+          echo "### Incomplete build" >> "$GITHUB_STEP_SUMMARY"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" \
+            --jq '
+              def incomplete: .conclusion == "failure" or .conclusion == "cancelled" or .conclusion == "timed_out";
+              .jobs[] | select(incomplete)
+              | [.steps[]? | select(incomplete) | .name] as $steps
+              | "- [\(.name)](\(.html_url)) — \(.conclusion)" +
+                (if ($steps | length) > 0 then " · " + ($steps | join(", "))
+                 elif .runner_id == 0 then " · No runner assigned"
+                 else "" end)' \
+            | tee -a "$GITHUB_STEP_SUMMARY"
